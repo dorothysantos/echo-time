@@ -1,0 +1,32 @@
+.data {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: gray;
+}
+
+.redacted {
+    background: white;
+    color: white;
+}
+
+.activated {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: black;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px pink;
+}
+
+.activated:hover {
+    color: magenta;
+    cursor: pointer;
+}
+
+.poem {
+    display: none;
+    color: magenta;
+
+}
+
+.line {
+    transition: color 1.0s ease-out;
+
+}
