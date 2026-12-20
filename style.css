@@ -1,28 +1,32 @@
+
+body { 
+    background-color: black; 
+}
+
 .data {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: gray;
+    font-family: 'monospace', Geneva, Verdana, sans-serif;
+    color: whitesmoke;
 }
 
 .redacted {
-    background: white;
-    color: white;
+    color: black;
 }
 
 .activated {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: black;
+    color: greenyellow;
     font-weight: bold;
-    text-shadow: 1px 1px 2px pink;
+    text-shadow: 1px 1px 2px greenyellow;
 }
 
 .activated:hover {
-    color: magenta;
+    color: green;
     cursor: pointer;
 }
 
 .poem {
     display: none;
-    color: magenta;
+    color: greenyellow;
 
 }
 
