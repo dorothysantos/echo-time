@@ -1,5 +1,10 @@
 
 
+    const textFadeClicks = 6;
+    const shadowFadeClicks = 20;
+    //whichever is bigger gets stored here
+    const maxFadeClicks = Math.max(textFadeClicks, shadowFadeClicks);
+
     let selected = document.querySelectorAll(".selected");
     let aud = document.querySelector("audio");
     aud.volume = 0;
@@ -48,28 +53,46 @@
       }
     }
 
-    //fade all previous elements of clicked magic word
+    // fade all previous elements of clicked magic word
     function fadePrev(clicked){
-      let divs = getPrev(clicked);
-      console.log(clicked);
-      console.log(divs.length)
+      let isLast = clicked.classList.contains("last");
+      let divs = getPrev(clicked, isLast);
       for (let d of divs){
-         if(clicked.classList.contains("last")){
-            fadeDiv(d,1);
+         if (isLast){
+            fadeDiv(d, maxFadeClicks);
          } else {
-            fadeDiv(d);
+            fadeDiv(d, 1);
          }
       }
-
     }
 
-    ////reduce alpha channel of text color
-    function fadeDiv(ele, amt=0.125){
-      let colors = getTextRGB(ele);
-      //colors = {r: 255, g: 0, b: 0, a: 1}
-      //sets the color to the same RGB but A is A - 0.1
-      ele.style.color = `rgba(${colors.r}, ${colors.g}, ${colors.b}, ${colors.a - amt})`;
-      console.log(ele.style.color);
+    // reduce alpha channel of text color and crt text shadow
+    function fadeDiv(ele, steps = 1){
+      if (!ele.dataset.rgb){
+         let colors = getTextRGB(ele);
+         //if no colors, nothing to do here
+         if (!colors){
+            return;
+         }
+         //sets attributes on the html to store rgb
+         ele.dataset.rgb = `${colors.r}, ${colors.g}, ${colors.b}`;
+      }
+
+      //clicks is what's stored in the element or 0
+      let clicks = Number(ele.dataset.clicks || 0);
+      if (clicks >= maxFadeClicks){
+         return;
+      }
+
+      clicks = Math.min(maxFadeClicks, clicks + steps);
+      //stores clicks in the element attribute
+      ele.dataset.clicks = clicks;
+
+      //sets text color and shadow alphas
+      let textAlpha = Math.max(0, (textFadeClicks - clicks) / textFadeClicks);
+      let shadowAlpha = Math.max(0, (shadowFadeClicks - clicks) / shadowFadeClicks);
+      ele.style.color = `rgba(${ele.dataset.rgb}, ${textAlpha})`;
+      ele.style.textShadow = `0 0 0.2em currentColor, 1px 1px rgba(255, 0, 255, ${0.5 * shadowAlpha}), -1px -1px rgba(0, 255, 255, ${0.4 * shadowAlpha})`;
     }
 
     //this returns RGBA of the text color of an element function
@@ -91,31 +114,31 @@
       };
     }
 
-    //what to fade
-    function getPrev(clicked){
-      //".line" div above the magic word span
+    // what to fade
+    function getPrev(clicked, includeSelf = false){
+      // ".line" div above the magic word span
       let parent = clicked.parentNode;
 
-      //holds the divs before the current one
-      let siblings = [parent];
+      // holds the divs before the current one
+      let siblings = [];
+      if (includeSelf){
+         siblings.push(parent);
+      }
 
-      //the previous div
+      // the previous div
       let prev = parent.previousElementSibling;
 
       while(prev){
-         //make sure prev is of the same type ("div")
+         // make sure prev is of the same type ("div")
          if (prev.tagName === parent.tagName){
             siblings.push(prev);
          }
 
-         //switch prev to the previous sibling
+         // switch prev to the previous sibling
          prev = prev.previousElementSibling;
       }
-      //returns all of the divs before the clicked element
-      console.log(siblings);
+      // returns all of the divs before the clicked element
       return siblings.reverse();
-
-
     }
 
 /*    for (let exa of selected){

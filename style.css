@@ -27,12 +27,12 @@ body {
 .poem {
     display: none;
     color: greenyellow;
-
+    text-shadow: 0 0 0.2em currentColor, 1px 1px rgba(255, 0, 255, 0.5),
+    -1px -1px rgba(0, 255, 255, 0.4);
 }
 
 .line {
-    transition: color 1.0s ease-out;
-
+    transition: color 1.0s ease-out, text-shadow 1.0s ease-out;
 }
 
 // CRT CSS 
