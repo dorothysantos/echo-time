@@ -35,7 +35,6 @@ body {
     transition: color 1.0s ease-out, text-shadow 1.0s ease-out;
 }
 
-// CRT CSS 
 
 :root {
   --crt-red: rgb(218, 49, 49);
